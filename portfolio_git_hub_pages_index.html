@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio — Seu Nome</title>
+  <meta name="description" content="Portfólio de Data Analytics / BI e Bancos de Dados (Power BI, MySQL, Python)." />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    :root{--bg:#0b0f14;--panel:#0f151c;--muted:#9bb0c3;--text:#e6edf3;--primary:#62d0ff;--accent:#7ee787;--warn:#ffb86b;--danger:#ff6b6b;--border:rgba(255,255,255,.08)}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1120px;margin:0 auto;padding:24px}
+    header.nav{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(11,15,20,.95),rgba(11,15,20,.8));backdrop-filter: blur(8px);border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand .dot{width:10px;height:10px;border-radius:999px;background:var(--primary);box-shadow:0 0 18px var(--primary)}
+    .nav-links{display:flex;gap:18px;font-weight:600}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text)}
+    .btn:hover{transform:translateY(-1px);transition:.15s}
+    .btn.primary{background:linear-gradient(135deg,rgba(98,208,255,.15),rgba(126,231,135,.15));border-color:rgba(255,255,255,.15)}
+    .grid{display:grid;gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .card .body{padding:18px}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);padding:16px;border-radius:16px}
+    .kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+    .kpi .value{font-size:22px;font-weight:800;margin-top:6px}
+    .pill{display:inline-block;padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:12px}
+    section{padding:48px 24px}
+    h1{font-size:40px;line-height:1.1;margin:0 0 12px}
+    h2{font-size:28px;margin:0 0 12px}
+    h3{margin:0 0 8px}
+    p.lead{color:#c7d6e5;max-width:720px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    .hero .photo{aspect-ratio:1/1;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(100% 120% at 0 0,rgba(98,208,255,.15),transparent 50%),radial-gradient(100% 120% at 100% 100%,rgba(126,231,135,.12),transparent 40%)}
+    .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .badge-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .project{display:flex;flex-direction:column;height:100%}
+    .project .thumb{aspect-ratio:16/9;background:#0a0f13;border-bottom:1px solid var(--border)}
+    .project .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .code{font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,Monaco,monospace;background:#0a0f13;border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto}
+    .timeline{position:relative;margin-left:6px}
+    .timeline:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--primary),transparent)}
+    .timeline-item{position:relative;padding-left:24px;margin:12px 0}
+    .timeline-item:before{content:"";position:absolute;left:3px;top:6px;width:10px;height:10px;border-radius:999px;background:var(--primary);box-shadow:0 0 0 3px rgba(98,208,255,.15)}
+    footer{padding:32px 24px;border-top:1px solid var(--border);color:var(--muted)}
+    .muted{color:var(--muted)}
+    .callout{border-left:3px solid var(--primary);padding:10px 12px;background:rgba(98,208,255,.06);border-radius:8px}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .gallery .img{aspect-ratio:16/10;border:1px dashed var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+    @media (max-width: 960px){
+      .grid.cols-3{grid-template-columns:1fr}
+      .grid.cols-2{grid-template-columns:1fr}
+      .hero{grid-template-columns:1fr}
+      .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner container">
+      <div class="brand"><span class="dot"></span> <span>Seu Nome — Portfólio</span></div>
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#dashboards">Dashboards BI</a>
+        <a href="#sql">SQL</a>
+        <a href="#bd">Banco de Dados & RN</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1>Data Analyst / BI — Power BI • MySQL • Python</h1>
+        <p class="lead">Eu ajudo empresas a transformar dados em decisão. Construo modelos de dados, dashboards com storytelling e consultas SQL otimizadas. Aqui você encontra exemplos reais do que eu sei fazer.</p>
+        <div class="badge-bar">
+          <span class="pill">Power BI</span>
+          <span class="pill">DAX</span>
+          <span class="pill">MySQL & PostgreSQL</span>
+          <span class="pill">Modelagem de Dados</span>
+          <span class="pill">ETL</span>
+          <span class="pill">Python (pandas)</span>
+          <span class="pill">RLS & Segurança</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">📄 Download CV</a>
+          <a class="btn" href="mailto:seuemail@exemplo.com">✉️ Fale comigo</a>
+          <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">in LinkedIn</a>
+          <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="photo"></div>
+    </section>
+
+    <!-- KPIs EXEMPLO (opcional) -->
+    <section aria-label="KPI Highlights">
+      <div class="kpis">
+        <div class="kpi"><div class="label">Dashboards Publicados</div><div class="value">5+</div></div>
+        <div class="kpi"><div class="label">Consultas SQL</div><div class="value">100+</div></div>
+        <div class="kpi"><div class="label">Modelos ER</div><div class="value">8</div></div>
+        <div class="kpi"><div class="label">Certificações</div><div class="value">3</div></div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="section-header">
+        <h2>Sobre mim</h2>
+      </div>
+      <div class="grid cols-2">
+        <div class="card"><div class="body">
+          <p>Sou Analista de Dados com foco em Power BI e SQL. Tenho experiência em modelagem relacional (DER), construção de medidas DAX, e publicação/segurança de relatórios (RLS). Também programo em Python para limpeza e automação de dados.</p>
+          <p>Interesses: investimentos, performance de carteiras, CRM e operação. Trabalhos recentes incluem <b>painéis financeiros</b> e <b>bancos de dados para clínica/restaurant</b>.</p>
+          <div class="callout">Disponível para freelas e posições CLT/PJ: criação de modelos, relatórios executivos, migração de planilhas para SQL e governança de dados.</div>
+        </div></div>
+        <div class="card"><div class="body">
+          <h3>Stack & Skills</h3>
+          <div class="badge-bar">
+            <span class="pill">Power Query (M)</span>
+            <span class="pill">DAX</span>
+            <span class="pill">MySQL</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">Modelagem Dimensional</span>
+            <span class="pill">ETL/ELT</span>
+            <span class="pill">Git & GitHub</span>
+            <span class="pill">Design de Dashboard</span>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- DASHBOARDS BI -->
+    <section id="dashboards">
+      <div class="section-header">
+        <h2>Dashboards BI (Power BI)</h2>
+        <a class="btn" href="#" target="_blank" rel="noopener">Ver coleção completa →</a>
+      </div>
+      <div class="grid cols-3">
+        <!-- CARD 1 -->
+        <article class="card project">
+          <div class="thumb" style="background:url('imgs/pbi_invest_overview.jpg') center/cover no-repeat"></div>
+          <div class="body">
+            <h3>Investimentos — Overview</h3>
+            <p class="muted">KPIs de carteira, PnL, alocação e atividade recente. Storytelling, tooltips e RLS.</p>
+            <div class="tags">
+              <span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">RLS</span>
+            </div>
+            <p><a href="#" target="_blank" rel="noopener">Abrir relatório publicado</a> · <a href="#" target="_blank" rel="noopener">Leia o case</a></p>
+          </div>
+        </article>
+        <!-- CARD 2 -->
+        <article class="card project">
+          <div class="thumb" style="background:url('imgs/pbi_sales_ops.jpg') center/cover no-repeat"></div>
+          <div class="body">
+            <h3>Vendas & Operação</h3>
+            <p class="muted">Ciclo de pedidos, aging, PDD, segmentação dinâmica e acompanhamentos de metas.</p>
+            <div class="tags"><span class="pill">Power BI</span><span class="pill">ETL</span></div>
+            <p><a href="#" target="_blank" rel="noopener">Abrir relatório</a></p>
+          </div>
+        </article>
+        <!-- CARD 3 -->
+        <article class="card project">
+          <div class="thumb" style="background:url('imgs/pbi_clinica.jpg') center/cover no-repeat"></div>
+          <div class="body">
+            <h3>Clínica — Indicadores</h3>
+            <p class="muted">Consultas, receita, convênios e taxa de retorno. Data model e regras de negócio.</p>
+            <div class="tags"><span class="pill">Power BI</span><span class="pill">SQL</span></div>
+            <p><a href="#" target="_blank" rel="noopener">Abrir relatório</a></p>
+          </div>
+        </article>
+      </div>
+      <p class="muted" style="margin-top:8px">Dica: se o relatório exigir login, publique a versão "web" para visualização pública ou insira <i>screenshots</i> representativos.</p>
+    </section>
+
+    <!-- SQL SHOWCASE -->
+    <section id="sql">
+      <div class="section-header"><h2>SQL Showcase (MySQL)</h2></div>
+      <div class="grid cols-2">
+        <div class="card"><div class="body">
+          <h3>Consultas Analíticas</h3>
+<pre class="code"><code>-- Top N PnL por ativo
+SELECT a.Ticker,
+       SUM(w.UnrealizedPnLBRL) AS PnL,
+       RANK() OVER (ORDER BY SUM(w.UnrealizedPnLBRL) DESC) AS pos
+FROM Wallet w
+JOIN Assets a ON a.AssetId = w.AssetId
+GROUP BY a.Ticker
+LIMIT 10;
+
+-- % da carteira por ativo
+SELECT a.Ticker,
+       SUM(w.MarketValueBRL) / SUM(SUM(w.MarketValueBRL)) OVER () AS pct
+FROM Wallet w
+JOIN Assets a ON a.AssetId = w.AssetId
+GROUP BY a.Ticker
+ORDER BY pct DESC;</code></pre>
+          <p class="muted">Mais exemplos no repositório: procedures, janelas, CTEs e tuning de índices.</p>
+        </div></div>
+        <div class="card"><div class="body">
+          <h3>Modelo de Dados (dimensional)</h3>
+          <div class="gallery">
+            <div class="img">DER — Clínica (coloque aqui uma imagem)</div>
+            <div class="img">DER — Vendas/Operação</div>
+            <div class="img">DER — Investimentos</div>
+          </div>
+          <p class="muted">Adicione PNGs do seu DER em <code>imgs/</code> e substitua os blocos acima.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- BANCO DE DADOS & REGRAS DE NEGÓCIO -->
+    <section id="bd">
+      <div class="section-header"><h2>Banco de Dados & Regras de Negócio (RN)</h2></div>
+      <div class="card"><div class="body">
+        <p>Seleção de tabelas, constraints e regras de negócio que implementei. Compatível com MySQL e PostgreSQL.</p>
+<pre class="code"><code>-- Exemplo: criação de tabelas (trecho)
+CREATE TABLE Paciente (
+  PacienteID INT PRIMARY KEY,
+  Nome VARCHAR(120) NOT NULL,
+  DataNascimento DATE,
+  Sexo CHAR(1),
+  CPF VARCHAR(14) UNIQUE
+);
+
+CREATE TABLE Consulta (
+  ConsultaID INT PRIMARY KEY,
+  PacienteID INT NOT NULL,
+  MedicoID INT NOT NULL,
+  DataConsulta DATETIME NOT NULL,
+  Valor NUMERIC(12,2) NOT NULL,
+  CONSTRAINT fk_consulta_paciente FOREIGN KEY (PacienteID)
+    REFERENCES Paciente(PacienteID)
+);
+
+-- Regra de Negócio (RN): impedir double-booking
+-- (pseudo-trigger / exemplo)
+-- BEFORE INSERT ON Consulta: 
+-- bloquear se existir consulta no mesmo horário para o mesmo médico
+</code></pre>
+      </div></div>
+    </section>
+
+    <!-- PROJETOS GERAIS (GITHUB) -->
+    <section id="projetos">
+      <div class="section-header">
+        <h2>Projetos (GitHub)</h2>
+        <a class="btn" href="https://github.com/" target="_blank" rel="noopener">Abrir meu GitHub →</a>
+      </div>
+      <div class="grid cols-3">
+        <article class="card project">
+          <div class="thumb" style="background:#0a0f13"></div>
+          <div class="body">
+            <h3>ClinicaDB</h3>
+            <p class="muted">DER, scripts SQL (DDL/DML), consultas e exemplos de relatórios.</p>
+            <p><a href="#" target="_blank">Repositório</a></p>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" style="background:#0a0f13"></div>
+          <div class="body">
+            <h3>Invest-PBI</h3>
+            <p class="muted">Modelo de dados + PBIX de investimentos (dados simulados).</p>
+            <p><a href="#" target="_blank">Repositório</a></p>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" style="background:#0a0f13"></div>
+          <div class="body">
+            <h3>ETL-Toolkit</h3>
+            <p class="muted">Pipelines Python/pandas para ingestão, limpeza e carga em SQL.</p>
+            <p><a href="#" target="_blank">Repositório</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA / TIMELINE CURTA -->
+    <section>
+      <div class="section-header"><h2>Experiência — Highlights</h2></div>
+      <div class="card"><div class="body timeline">
+        <div class="timeline-item"><b>2024–2025</b> • Freelances de BI — Power BI para finanças, PDD, aging, RLS.</div>
+        <div class="timeline-item"><b>2024</b> • Projetos de bancos de dados (Clínica, Restaurante) — MySQL/Postgres.</div>
+        <div class="timeline-item"><b>2023</b> • Automação de planilhas para SQL e relatórios executivos.</div>
+      </div></div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="section-header"><h2>Contato</h2></div>
+      <div class="grid cols-2">
+        <div class="card"><div class="body">
+          <p>Quer conversar sobre um projeto, vaga ou consultoria? Envie um e-mail ou chame no LinkedIn. Respondo rápido 🙂</p>
+          <p>✉️ <a href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a><br>
+             🔗 <a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin.com/in/seu-perfil</a></p>
+        </div></div>
+        <div class="card"><div class="body">
+          <h3>Disponibilidade</h3>
+          <p class="muted">Remoto Brasil (GMT-3). PJ/CLT/Freela. Idiomas: PT-BR/EN.</p>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> • Seu Nome — Portfólio</div>
+      <div class="muted">Feito com HTML/CSS puro e hospedado no GitHub Pages.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
